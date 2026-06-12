@@ -31,7 +31,7 @@ from customer
 where shipping_type in ('Standard','Express')
 group by shipping_type;
 
--- Q.5. Do subscribe customers spend more tha? Compare avg spend & total revenue between subscribers & non-subscribers?
+-- Q.5. Do subscribe customers spend more ? Compare avg spend & total revenue between subscribers & non-subscribers?
 
 select subscription_status, COUNT(customer_id) as total_customers,
 ROUND(AVG(PURCHASE_AMOUNT),2) AS avg_spend,
@@ -39,7 +39,7 @@ ROUND(SUM(purchase_amount),2) AS total_revenue from customer
 group by subscription_status 
 order by total_revenue,avg_spend desc;
 
--- Q.6. Which 5 products have the highest percentage of purchaseswith discounts applied?
+-- Q.6. Which 5 products have the highest percentage of purchases with discounts applied?
 
 select item_purchased, ROUND(100 * SUM(CASE WHEN discount_applied = 'Yes' THEN 1 ELSE 0 END)/COUNT(*),2) AS discount_rate
 from customer
